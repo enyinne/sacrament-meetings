@@ -17,8 +17,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan and organize sacrament meetings.",
+  title: {
+    default: "Sacrament Meeting Planner | Whitesand Ward",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description:
+    "Plan, organize, and manage Whitesand Ward sacrament meetings.",
+  openGraph: {
+    title: "Sacrament Meeting Planner | Whitesand Ward",
+    description:
+      "Plan and organize Whitesand Ward sacrament meetings.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

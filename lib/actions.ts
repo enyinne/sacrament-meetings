@@ -4,6 +4,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { auth } from "@/auth";
 
 import {
   addMeeting,
@@ -137,6 +138,9 @@ export async function createMeeting(
   _prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  const session = await auth();
+  if (!session?.user) redirect("/login");
+
   const validatedFields = meetingSchema.safeParse(
     getMeetingFormData(formData),
   );
@@ -164,6 +168,9 @@ export async function updateMeeting(
   _prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  const session = await auth();
+  if (!session?.user) redirect("/login");
+
   const validatedFields = meetingSchema.safeParse(
     getMeetingFormData(formData),
   );
@@ -195,6 +202,9 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(formData: FormData): Promise<void> {
+  const session = await auth();
+  if (!session?.user) redirect("/login");
+
   const id = Number(formData.get("id"));
 
   if (!Number.isInteger(id) || id <= 0) {
@@ -215,3 +225,5 @@ export async function deleteMeeting(formData: FormData): Promise<void> {
   revalidatePath("/meetings");
   redirect("/meetings");
 }
+
+
